@@ -1,0 +1,39 @@
+
+class Solution {
+    public int[] getFloorAndCeil(int[] nums, int x) {
+
+        Arrays.sort(nums);
+
+        int n = nums.length;
+        int low = 0;
+        int high = n - 1;
+
+        int floor = -1;
+        int ceil = -1;
+
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            if (nums[mid] == x) {
+                floor = x;
+                ceil = x;
+                break;
+            }
+            else if (nums[mid] > x) {
+                ceil = nums[mid];
+                high = mid - 1;
+            }
+            else {
+                floor = nums[mid];
+                low = mid + 1;
+            }
+        }
+
+        int[] ans = new int[2];
+        ans[0] = floor;
+        ans[1] = ceil;
+
+        return ans;
+    }
+}
