@@ -1,0 +1,25 @@
+class Solution {
+    public int search(int[] nums, int target) {
+        /*Approach: Use 3 index low, mid, high. Calculate the mid after loop */
+        //TC:O(log n)
+        //SC:O(1)
+        int n=nums.length;
+        int low=0;
+        int high=n-1;
+        int ind=-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(nums[mid]==target){
+                ind=mid;
+                return ind;
+            }
+            else if(nums[mid]>target){
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
+        }
+        return ind;
+    }
+}
