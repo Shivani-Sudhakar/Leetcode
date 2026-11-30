@@ -1,0 +1,29 @@
+class Solution {
+    public int findMin(int[] nums) {
+        // Approach: Use Binary Search with low, mid and high.
+        // If left half is sorted, update min with nums[low] and search right.
+        // Otherwise, update min with nums[mid] and search left.
+
+        // TC: O(log n)
+        // SC: O(1)
+        int n=nums.length;
+        int min=nums[(n-1)/2];
+        int low=0;
+        int high=n-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(nums[mid]<=min){
+                min=nums[mid];
+            }
+            if(nums[low]<=nums[mid]){
+                min=Math.min(nums[low],min);
+                low=mid+1;
+            }
+            else{
+                min=Math.min(nums[mid],min);
+                high=mid-1;
+            }
+        }
+        return min;
+    }
+}
