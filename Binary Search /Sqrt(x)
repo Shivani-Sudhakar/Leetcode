@@ -1,0 +1,21 @@
+class Solution {
+    public int mySqrt(int x) {
+        //Approach: BS on the possible answers, i.e, 1 to n. Make sure that mid and mid*mid is long
+        //TC: O(log n)
+        //SC: O(1)
+        int low=1;
+        int high=x;
+        int ans=0;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if((long)mid*mid>x){
+                high=mid-1;
+            }
+            else{
+                ans=mid;
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+}
