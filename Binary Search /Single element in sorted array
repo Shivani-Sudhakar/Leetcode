@@ -1,0 +1,32 @@
+class Solution {
+    public int singleNonDuplicate(int[] nums) {
+        //Approach: The even index value should be the same as odd index value. The the mid is even and the next element is same as mid, eliminate the left half, else, eliminate the right half. If the mid is odd and the prev element is same as mid, eliminate the left half, else, eliminate the right half
+        //TC: O(log n)
+        //SC:O(1)
+        int n=nums.length;
+        int low=0;
+        int high=n-1;
+        if(low==high){return nums[low];}
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(mid==n-1){return nums[mid];}
+            if(mid%2==0){
+                if(nums[mid]==nums[mid+1]){
+                    low=mid+1;
+                }
+                else{
+                    high=mid-1;
+                }
+            }
+            else{
+                if(nums[mid]==nums[mid-1]){
+                    low=mid+1;
+                }
+                else{
+                    high=mid-1;
+                }
+            }
+        }
+        return nums[low];
+    }
+}
