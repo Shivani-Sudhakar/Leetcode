@@ -1,0 +1,52 @@
+class Solution {
+    public int minDays(int[] bloomDay, int m, int k) {
+        // Approach: Binary Search on Answers.
+        // Find the minimum and maximum bloom days.
+        // For each mid (number of days), count the number of bouquets
+        // that can be made using consecutive bloomed flowers.
+        // If bouquets >= m, store the answer and search left.
+        // Otherwise, search right.
+
+        // TC: O(n * log(max - min + 1))
+        // SC: O(1)
+        int n=bloomDay.length;
+        if((long)m*k>n){
+            return -1;
+        }
+
+        int max=0;
+        int min=bloomDay[0];
+        for(int i=0;i<n;i++){
+            max=Math.max(max,bloomDay[i]);
+            min=Math.min(min,bloomDay[i]);
+        }
+
+        int low=min;
+        int high=max;
+        int ans=0;
+        int boq=0;
+        while(low<=high){
+            int mid=(low+high)/2;
+            int count=0;
+            boq=0;
+            for(int i=0;i<n;i++){
+                if(bloomDay[i]<=mid){
+                count++;
+                }
+                else{
+                boq+=(count/k);
+                count=0;
+                }
+            }
+            boq+=(count/k);
+            if(boq>=m){
+               ans=mid;
+               high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+}
