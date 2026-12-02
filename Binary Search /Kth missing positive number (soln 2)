@@ -1,0 +1,24 @@
+class Solution {
+    public int findKthPositive(int[] arr, int k) {
+        /*Use Binary Search to find the position where the number of missing positive integers becomes greater than or equal to k. Calculate the missing count at index mid using arr[mid] - (mid + 1). If the missing count is less than k, move right (low = mid + 1), otherwise move left (high = mid - 1). After the loop, the kth missing positive number is low + k. If k is less than the first element, return k directly.*/
+        //TC: O(log N) – Binary search halves the search space in every iteration.
+        //SC: O(1) – Only constant extra space is used.
+        int n=arr.length;
+        if(k<arr[0]){
+            return k;
+        }
+
+        int low=0;
+        int high=n-1;
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(arr[mid]-(mid+1)<k){
+                low=mid+1;
+            }
+            else{
+                high=mid-1;
+            }
+        }
+        return low+k;
+    }
+}
