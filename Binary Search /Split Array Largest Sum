@@ -1,0 +1,48 @@
+class Solution {
+    boolean isPossible(int[] nums, int mid, int k){
+        // Approach: Binary Search on Answer. Set low as the maximum element and high as the sum of all elements. Assume mid to be the maximum allowed subarray sum and check if the array can be split into at most k subarrays. If adding an element exceeds mid, start a new subarray and increment split. If split <= k, mid is a possible answer, so store it and search left for a smaller answer. Otherwise, search right for a larger answer.
+        // TC: O(n * log(sum of array elements))
+        // SC: O(1)  
+        int split=1;
+        int sum=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i]>mid){
+                return false;
+            }
+            if(sum+nums[i]<=mid){
+                sum+=nums[i];
+            }
+            else{
+                split++;
+                sum=nums[i];
+            }
+        }
+        if(split<=k){
+            return true;
+        }
+        return false;
+    }
+    public int splitArray(int[] nums, int k) {
+        int n=nums.length;
+        int max=0;
+        int sum=0;
+        int ans=0;
+        for(int i=0;i<n;i++){
+            max=Math.max(max, nums[i]);
+            sum+=nums[i];
+        }
+        int low=max;
+        int high=sum;
+        while(low<=high){
+            int mid=(low+high)/2;
+            if(isPossible(nums, mid, k)){
+                ans=mid;
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+}
