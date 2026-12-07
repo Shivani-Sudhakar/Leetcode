@@ -1,0 +1,25 @@
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        //Approach: Staircase approach. if the target is less, move j else, move i
+        //TC: O(n+m)
+        //SC: O(1)
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        int i=0;
+        int j=cols-1;
+        boolean ans=false;
+        while(i<rows && j>=0){
+            if(matrix[i][j]==target){
+                ans=true;
+                return ans;
+            }
+            if(matrix[i][j]>target){
+                j--;
+            }
+            else{
+                i++;
+            }
+        }
+        return ans;
+    }
+}
