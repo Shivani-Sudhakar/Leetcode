@@ -1,0 +1,28 @@
+class Solution {
+    public boolean searchMatrix(int[][] matrix, int target) {
+        //Approach: low is 0 and high is the final index (rows*cols -1). find row and col by doing mid/cols as i and mid%cols as j. perform normal binary search;
+        //TC: O(log n*m);
+        //SC: O(1) 
+        int rows=matrix.length;
+        int cols=matrix[0].length;
+        int low=0;
+        int high=(rows * cols)-1;
+        boolean ans=false;
+        while(low<=high){
+            int mid=(low+high)/2;
+            int i=mid/cols;
+            int j=mid%cols;
+            if(matrix[i][j]==target){
+                ans=true;
+                return ans;
+            }
+            if(matrix[i][j]>target){
+                high=mid-1;
+            }
+            if(matrix[i][j]<target){
+                low=mid+1;
+            }
+        }
+        return ans;
+    }
+}
