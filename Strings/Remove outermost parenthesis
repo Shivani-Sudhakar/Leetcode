@@ -1,0 +1,24 @@
+class Solution {
+    public String removeOuterParentheses(String s) {
+        //Approach: if depth=0, its outer parenthesis so skip it. else, if char is ( append and increase depth. if char is ) decrease depth. if depth is greater than 0, append char
+        //TC: O(n);
+        //SC: O(1)
+        StringBuilder ans=new StringBuilder();
+        int depth=0;
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='('){
+                if(depth>0){
+                    ans.append('(');
+                }
+                depth++;
+            }
+            else{
+                depth--;
+                if(depth>0){
+                    ans.append(')');
+                }
+            }
+        }
+        return ans.toString();
+    }
+}
