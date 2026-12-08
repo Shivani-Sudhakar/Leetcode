@@ -1,0 +1,40 @@
+class Solution {
+    public int myAtoi(String s) {
+        // Approach: Skip leading spaces. Identify the sign (+ or -). Iterate through the digits and build the number by multiplying the result by 10 and adding the current digit. After each digit, check if the signed result exceeds Integer.MAX_VALUE or Integer.MIN_VALUE. If it does, return the respective limit. Stop when a non-digit character is encountered and return the final signed result.
+        // TC: O(n)
+        // SC: O(1)
+        int ans=0;
+        long result=0;
+        int i=0;
+        int n=s.length();
+        int sign=1;
+
+        while(i<n && s.charAt(i)==' '){
+            i++;
+        }
+
+        if(i<n && (s.charAt(i)=='+' || s.charAt(i)=='-')){
+            if(s.charAt(i)=='-'){
+                sign=-1;
+            }
+            i++;
+        }
+
+        while(i<n && (s.charAt(i)>='0' && s.charAt(i)<='9')){
+            int digit=s.charAt(i)-'0';
+            result=(result*10)+digit;
+            long signedValue=sign*result;
+            if(signedValue>=Integer.MAX_VALUE){
+               return Integer.MAX_VALUE;
+            }
+            if(signedValue<=Integer.MIN_VALUE){
+               return Integer.MIN_VALUE;
+            }
+            i++;
+        }
+
+        result=result*sign;
+        ans=(int)result;
+        return ans;
+    }
+}
