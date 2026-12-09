@@ -1,0 +1,17 @@
+class Solution {
+    public int getLength(ListNode head) {
+        //TC: O(n)
+        //SC: O(1)
+        ListNode current=head;
+        if(head==null){
+            return 0;
+        }
+
+        int count=0;
+        while(current!=null){
+            count++;
+            current=current.next;
+        }
+        return count;
+    }
+}
