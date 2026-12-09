@@ -1,0 +1,32 @@
+/*
+Definition of singly linked list:
+class ListNode{
+    public int data;
+    public ListNode next;
+    ListNode() { data = 0; next = null; }
+    ListNode(int x) { data = x; next = null; }
+    ListNode(int x, ListNode next) { data = x; this.next = next; }
+}
+*/
+
+class Solution {
+    public ListNode deleteNodeWithValueX(ListNode head, int X) {
+        //TC: O(n)
+        //SC: O(1)
+        ListNode current=head;
+        if(current.data==X){
+            return head.next;
+        }
+
+        while(current.next!=null){
+            if(current.next.data==X){
+                current.next=current.next.next;
+            }
+            else{
+                current=current.next;
+            }
+        }
+
+        return head;
+    }
+}
