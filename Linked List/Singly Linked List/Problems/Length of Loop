@@ -1,0 +1,28 @@
+class Solution {
+     public int findLengthOfLoop(ListNode head) {
+        //Approach: see if loop exists, find the start point and calc the length
+        //TC: O(n)
+        //SC: O(1)
+        if(head==null || head.next==null)return 0;
+        ListNode first=head;
+        ListNode second=head;
+        do{
+            first=first.next;
+            if(second==null || second.next==null){
+                return 0;
+            }
+            second=second.next.next;
+        }while(first!=second);
+        second=head;
+        while(first!=second){
+            first=first.next;
+            second=second.next;
+        }
+        int count=0;
+        do{
+            second=second.next;
+            count++;
+        }while(first!=second);
+        return count;
+     }
+ }
