@@ -1,0 +1,10 @@
+class Solution {
+    public ListNode insertAtHead(ListNode head, int X) {
+        //TC: O(1)
+        //SC: O(1)
+        ListNode current=new ListNode();
+        current.data=X;
+        current.next=head;
+        return current;
+    }
+}
