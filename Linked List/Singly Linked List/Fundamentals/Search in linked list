@@ -1,0 +1,18 @@
+class Solution {
+    public boolean searchKey(ListNode head, int key) {
+        //TC: O(n)
+        //SC: O(1)
+        boolean ans=false;
+        ListNode current=head;
+        while(current!=null){
+            if(current.data==key){
+                ans=true;
+                break;
+            }
+            else{
+                current=current.next;
+            }
+        }
+        return ans;
+    }
+}
