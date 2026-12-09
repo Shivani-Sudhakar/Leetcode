@@ -1,0 +1,23 @@
+public class Solution {
+    public ListNode detectCycle(ListNode head) {
+        // Approach: Use Floyd's Cycle Detection Algorithm (slow moves 1 step, fast moves 2 steps). Once they meet, reset slow to head and move both one step at a time to find the cycle's starting node. 
+        //TC: O(N)
+        //SC: O(1).
+        if(head==null || head.next==null) return null;
+        ListNode first=head;
+        ListNode second=head;
+        do{
+            first=first.next;
+            if(second==null || second.next==null){
+                return null;
+            }
+            second=second.next.next;
+        }while(first!=second);
+        first=head;
+        while(first!=second){
+            first=first.next;
+            second=second.next;
+        }
+        return first;
+    }
+}
