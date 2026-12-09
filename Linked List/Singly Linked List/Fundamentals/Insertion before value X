@@ -1,0 +1,32 @@
+class Solution {
+    public ListNode insertBeforeX(ListNode head, int X, int val) {
+        //TC: O(n)
+        //SC: O(1)
+        ListNode temp=new ListNode();
+        temp.data=val;
+        temp.next=null;
+
+        ListNode current=head;
+        if(current==null){
+            return temp;
+        }
+
+        if(current.data==X){
+            temp.next=head;
+            return temp;
+        }
+
+        while(current.next!=null){
+            if(current.next.data==X){
+                temp.next=current.next;
+                current.next=temp;
+                return head;
+            }
+            else{
+                current=current.next;
+            }
+        }
+
+        return head;
+    }
+}
