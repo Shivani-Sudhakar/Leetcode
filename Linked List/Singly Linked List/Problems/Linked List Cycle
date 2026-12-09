@@ -1,0 +1,22 @@
+public class Solution {
+    public boolean hasCycle(ListNode head) {
+        //Approach: first is head and second is head's next. if head or head's next is null, return false. while first is not equal to second, move first one step forward. if second's next is not null, move second 2 steps forward. check is second is null, if yes, return false. if second's next is null, return false;
+        //TC: O(n)
+        //SC: O(1)
+        boolean ans=false;
+        if(head==null || head.next==null)return ans;
+        ListNode first=head;
+        ListNode second=first.next;
+        while(first!=second){
+            first=first.next;
+            if(second.next!=null){
+                second=second.next.next;
+                if(second==null)return false;
+            }
+            else{
+                return false;
+            }
+        }
+        return true;
+    }
+}
