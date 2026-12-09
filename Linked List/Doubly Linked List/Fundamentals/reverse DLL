@@ -1,0 +1,17 @@
+class Solution {
+    public ListNode reverseDLL(ListNode head) {
+        //TC: O(n)
+        //SC: O(1)
+        if(head==null){return null;}
+        if(head.next==null){return head;}
+        ListNode current=head;
+        ListNode back=null;
+        while(current!=null){
+            back=current.prev;
+            current.prev=current.next;
+            current.next=back;
+            current=current.prev;
+        }
+        return back.prev;
+    }
+}
