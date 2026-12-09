@@ -1,0 +1,13 @@
+class Solution {
+    public List<Integer> LLTraversal(ListNode head) {
+        //TC: O(n)
+        //SC: O(1)
+        List<Integer> ans=new ArrayList<>();
+        ListNode current=head;
+        while(current!=null){
+            ans.add(current.data);
+            current=current.next;
+        }
+        return ans;
+    }
+}
