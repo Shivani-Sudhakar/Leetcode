@@ -1,0 +1,32 @@
+class Solution {
+    public ListNode deleteKthElement(ListNode head, int k) {
+        //TC: O(n)
+        //SC: O(1)
+        ListNode current=head;
+        int count=1;
+        if(head==null){
+            return head;
+        }
+        if(k==1){
+            if(head.next==null){
+                return null;
+            }
+            else{
+                head.next.prev=null;
+                return head.next;
+            }
+        }
+        while(current.next!=null && count<k){
+            current=current.next;
+            count++;
+        }
+        if(current.next!=null){
+            current.prev.next=current.next;
+            current.next.prev=current.prev;
+        }
+        else{
+            current.prev.next=current.next;
+        }
+        return head;
+    }
+}
