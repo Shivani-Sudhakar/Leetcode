@@ -1,0 +1,10 @@
+class Solution {
+    public void deleteGivenNode(ListNode node) {
+        //TC: O(1)
+        //SC: O(1)
+        node.prev.next=node.next;
+        if(node.next!=null){
+            node.next.prev=node.prev;
+        }
+    }
+}
