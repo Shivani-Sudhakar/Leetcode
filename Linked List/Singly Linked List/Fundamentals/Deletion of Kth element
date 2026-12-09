@@ -1,0 +1,19 @@
+class Solution {
+    public ListNode deleteKthNode(ListNode head, int k) {
+        //TC: O(n)
+        //SC: O(1)
+        int count=1;
+        ListNode current=head;
+        if(k==1){
+            return head.next;
+        }
+        while(current!=null && count<k-1){
+            current=current.next;
+            count++;
+        }
+        if(current!=null && current.next!=null){
+            current.next=current.next.next;
+        }
+        return head;
+    }
+}
