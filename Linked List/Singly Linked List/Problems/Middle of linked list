@@ -1,0 +1,20 @@
+class Solution {
+    public ListNode middleNode(ListNode head) {
+        //TC: O(n)
+        //SC: O(1)
+        int count=0;
+        ListNode current=head;
+        while(current!=null){
+            count++;
+            current=current.next;
+        }
+
+        int k=0;
+        ListNode newCurrent=head;
+        while(k<(count/2)){
+            k++;
+            newCurrent=newCurrent.next;
+        }
+        return newCurrent;
+    }
+}
