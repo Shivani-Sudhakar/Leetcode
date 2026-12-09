@@ -1,0 +1,9 @@
+class Solution {
+    public ListNode insertBeforeHead(ListNode head, int data) {
+        //TC: O(1);
+        //SC: O(1)
+        ListNode temp=new ListNode(data, null, head);
+        head.prev=temp;
+        return temp;
+    }
+}
