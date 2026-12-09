@@ -1,0 +1,9 @@
+class Solution {
+    public ListNode deleteHead(ListNode head) {
+        //TC: O(1)
+        //SC: O(1)
+        ListNode current=head;
+        current=current.next;
+        return current;
+    }
+}
