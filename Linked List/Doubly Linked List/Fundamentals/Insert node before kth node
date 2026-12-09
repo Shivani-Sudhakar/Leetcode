@@ -1,0 +1,26 @@
+class Solution {
+    public ListNode insertBeforeKthPosition(ListNode head, int X, int K) {
+        //TC: O(n)
+        //SC: O(1)
+        ListNode temp=new ListNode(X,null,null);
+        ListNode current=head;
+        if(head==null){
+            return null;
+        }
+        if(K==1){
+            temp.next=head;
+            head.prev=temp;
+            return temp;
+        }
+        int count=1;
+        while(current.next!=null && count<K){
+            current=current.next;
+            count++;
+        }
+        current.prev.next=temp;
+        temp.prev=current.prev;
+        temp.next=current;
+        current.prev=temp;
+        return head;
+    }
+}
