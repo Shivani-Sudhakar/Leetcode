@@ -1,0 +1,11 @@
+class Solution {
+    public void insertBeforeGivenNode(ListNode node, int X) {
+        //TC: O(1)
+        //SC: O(1)
+        ListNode temp =new ListNode(X,null,null);
+        node.prev.next=temp;
+        temp.prev=node.prev;
+        temp.next=node;
+        node.prev=temp;
+    }
+}
