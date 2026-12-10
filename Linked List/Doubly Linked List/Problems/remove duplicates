@@ -1,0 +1,22 @@
+class Solution {
+    public ListNode removeDuplicates(ListNode head) {
+        // Approach: Traverse the sorted doubly linked list and compare each node with its next node. If their values are equal, delete the next node by updating the prev and next pointers. Otherwise, move to the next node. Repeat until the end of the list.
+        // TC: O(n)
+        // SC: O(1)
+        if(head==null || head.next==null)return head;
+        ListNode current=head;
+        while(current!=null && current.next!=null){
+            if(current.val==current.next.val){
+                ListNode duplicate=current.next;
+                current.next=duplicate.next;
+                if(duplicate.next!=null){
+                    duplicate.next.prev=current;
+                }
+            }
+            else{
+                current=current.next;
+            }
+        }
+        return head;
+    }
+}
