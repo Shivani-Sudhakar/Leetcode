@@ -1,0 +1,41 @@
+class Solution {
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        //TC: O(n)
+        //SC: O(1)
+        ListNode headA=list1;
+        ListNode headB=list2;
+
+        if(headA==null)return headB;
+        if(headB==null)return headA;
+
+        ListNode dummy=new ListNode(-1,null);
+        ListNode newHead=dummy;
+
+        while(headA!=null && headB!=null){
+            if(headA.val<headB.val){
+                dummy.next=headA;
+                headA=headA.next;
+                dummy=dummy.next;
+            }
+            else{
+                dummy.next=headB;
+                headB=headB.next;
+                dummy=dummy.next;
+            }
+        }
+
+        while(headA!=null){
+            dummy.next=headA;
+            headA=headA.next;
+            dummy=dummy.next;
+        }
+
+        while(headB!=null){
+            dummy.next=headB;
+            headB=headB.next;
+            dummy=dummy.next;
+        }
+
+        return newHead.next;
+    }
+}
