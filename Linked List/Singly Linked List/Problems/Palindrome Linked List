@@ -1,0 +1,63 @@
+/**
+ * Definition for singly-linked list.
+ * public class ListNode {
+ *     int val;
+ *     ListNode next;
+ *     ListNode() {}
+ *     ListNode(int data) { this.val = val; }
+ *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
+ * }
+ */
+class Solution {
+    public boolean isPalindrome(ListNode head) {
+        /*Approach: find mid and reverse the left half. if the length of the linked list is odd, remove the middle element. compare the first and second half*/
+        //TC: O(n)
+        //SC: O(1)
+        ListNode tail=head;
+        ListNode current=head;
+        int count=0;
+
+        while(tail!=null){
+            count++;
+            tail=tail.next;
+        }
+        int k=0;
+        ListNode temp=head;
+        while(k<(count/2)-1){
+            k++;
+            temp=temp.next;
+        }
+
+        if(temp==head){
+            if(head.next==null){return true;}
+        }
+
+        ListNode newHead=temp.next;
+        if(count%2!=0){
+            newHead=newHead.next;
+        }
+        temp.next=null;
+
+        ListNode newCurrent=newHead;
+        ListNode prev=null;
+        while(newCurrent!=null){
+            ListNode front=newCurrent.next;
+            newCurrent.next=prev;
+            prev=newCurrent;
+            newCurrent=front;
+        }
+
+        newCurrent=prev;
+        current=head;
+        while(newCurrent!=null && current!=null){
+            if(newCurrent.val==current.val){
+                newCurrent=newCurrent.next;
+                current=current.next;
+            }
+            else{
+                return false;
+            }
+        }
+        return true;
+    }
+}
