@@ -1,0 +1,28 @@
+class Solution {
+    public ListNode rotateRight(ListNode head, int k) {
+        // Approach: Find the length of the linked list and calculate k % length to handle large rotations. Connect the tail to the head to form a circular linked list. Move length-k-1 steps to find the new tail, break the circular link and return the new head.
+        // TC: O(n)
+        // SC: O(1)
+        if(head==null || head.next==null) return head;
+        ListNode current=head;
+        int count=1;
+        while(current.next!=null){
+            count++;
+            current=current.next;
+        }
+        current.next=head;
+
+        k=k%count;
+        int steps=0;
+
+        current=head;
+
+        while(steps<count-k-1){
+            steps++;
+            current=current.next;
+        }
+        ListNode ans=current.next;
+        current.next=null;
+        return ans;
+    }
+}
