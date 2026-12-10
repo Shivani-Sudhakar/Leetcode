@@ -1,0 +1,25 @@
+class Solution {
+    public ListNode deleteAllOccurrences(ListNode head, int target) {
+        if(head==null)return null;
+        ListNode current=head;
+        while(current!=null){
+            if(current.val==target){
+                if(current.prev==null){
+                    head=current.next;
+                    if(head!=null){
+                        head.prev=null;
+                    }
+                }
+                else if(current.next==null){
+                    current.prev.next=null;
+                }
+                else{
+                    current.prev.next=current.next;
+                    current.next.prev=current.prev;
+                }
+            }
+            current=current.next;
+        }
+        return head;
+    }
+}
