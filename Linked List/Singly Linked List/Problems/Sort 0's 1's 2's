@@ -1,0 +1,51 @@
+class Solution {
+    public ListNode sortList(ListNode head) {
+        // Approach: Create three separate linked lists for 0s, 1s and 2s using dummy nodes. Traverse the original list and attach each node to its respective list. Connect the three lists in the order 0s -> 1s -> 2s, set the last node's next to null and return the sorted list.
+       // TC: O(n)
+       // SC: O(1)
+        if(head==null || head.next==null)return head;
+        ListNode temp0=new ListNode(-1,null);
+        ListNode temp1=new ListNode(-1,null);
+        ListNode temp2=new ListNode(-1,null);
+
+        ListNode zero=temp0;
+        ListNode one=temp1;
+        ListNode two=temp2; 
+
+        ListNode temp=head;
+        while(temp!=null){
+            if(temp.data==0){
+                temp0.next=temp;
+                temp0=temp0.next;
+            }
+            else if(temp.data==1){
+                temp1.next=temp;
+                temp1=temp1.next;
+            }
+            else{
+                temp2.next=temp;
+                temp2=temp2.next;
+            }
+            temp=temp.next;
+        }
+
+        if(zero.next!=null){
+            if(one.next!=null){
+                temp0.next=one.next;
+            }
+            else{
+                temp0.next=two.next;
+            }
+        }
+
+        if(one.next!=null){
+            temp1.next=two.next;
+        }
+
+        temp2.next=null;
+        
+        if(zero.next!=null)return zero.next;
+        if(one.next!=null) return one.next;
+        return two.next;
+    }
+}
