@@ -1,0 +1,20 @@
+class Solution {
+    public ListNode oddEvenList(ListNode head) {
+        //Approach: take 2 pointers odd and even and save even index twice. while even is not null or even's next exists, move odd twice and even twice and change odd and even. connect the odd's next to the starting even
+        //TC: O(n)
+        //SC: O(1)
+        if(head==null || head.next==null)return head;
+        ListNode odd=head;
+        ListNode even=head.next;
+        ListNode evenHead=head.next;
+        while(even!=null && even.next!=null){
+            odd.next=odd.next.next;
+            even.next=even.next.next;
+
+            odd=odd.next;
+            even=even.next;
+        }
+        odd.next=evenHead;
+        return head;
+    }
+}
