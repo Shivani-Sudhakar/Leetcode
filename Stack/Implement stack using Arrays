@@ -1,0 +1,37 @@
+class ArrayStack {
+    int[] arr;
+    int top;
+
+    public ArrayStack() {
+        arr=new int[1000];
+        top=-1;
+    }
+
+    public void push(int x) {
+       top++;
+       if(top==arr.length-1){
+        return;
+       }
+       arr[top]=x;
+    }
+
+    public int pop() {
+        if(top==-1){
+            return -1;
+        }
+      int ans=arr[top];
+      top--;
+      return ans;
+    }
+
+    public int top() {
+        if(top==-1) return -1;
+        int ans=arr[top];
+        return ans;
+    }
+
+    public boolean isEmpty() {
+        if(top==-1) return true;
+        return false;
+    }
+}
