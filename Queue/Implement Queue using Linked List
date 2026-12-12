@@ -1,0 +1,55 @@
+class Node{
+    int data;
+    Node next;
+
+    Node(int x){
+        data=x;
+        next=null;
+    }
+}
+
+class LinkedListQueue {
+    Node front;
+    Node back;
+    int size=0;
+
+    public LinkedListQueue() {
+        front=null;
+        back=null;
+    }
+
+    public void push(int x) {
+       Node temp=new Node(x);
+       if(front==null && back==null){
+        front=temp;
+        back=temp;
+        size++;
+       }
+       else{
+        back.next=temp;
+        back=temp;
+        size++;
+       }
+    }
+
+    public int pop() {
+      if(size==0) return -1;
+      int ans=front.data;
+      front=front.next;
+      if(front==null){
+        back=null;
+      }
+      size--;
+      return ans;
+    }
+
+    public int peek() {
+        if(size==0) return -1;
+        return front.data;
+    }
+
+    public boolean isEmpty() {
+        if(size==0) return true;
+        return false;
+    }
+}
