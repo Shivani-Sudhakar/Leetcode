@@ -1,0 +1,36 @@
+class Solution {
+    public boolean isValid(String s) {
+        // Approach: Push opening brackets into the stack. For every closing bracket, check whether the stack is non-empty and its top contains the corresponding opening bracket. If matched, pop it; otherwise return false. Finally, check whether the stack is empty.
+        // TC: O(n)
+        // SC: O(n)
+        Stack<Character> stack=new Stack<>();
+
+        for(int i=0;i<s.length();i++){
+            if(s.charAt(i)=='(' || s.charAt(i)=='{' || s.charAt(i)=='['){
+                stack.push(s.charAt(i));
+            }
+            else{
+                if(stack.isEmpty()){
+                    return false;
+                }
+
+                else if(s.charAt(i)==')' && stack.peek()=='('){
+                    stack.pop();
+                }
+
+                else if(s.charAt(i)=='}' && stack.peek()=='{'){
+                    stack.pop();
+                }
+
+                else if(s.charAt(i)==']' && stack.peek()=='['){
+                    stack.pop();
+                }
+                else{
+                    return false;
+                }
+            }
+        }
+        if(!stack.isEmpty()) return false;
+        return true;
+    }
+}
