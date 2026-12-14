@@ -1,0 +1,47 @@
+class MyQueue {
+
+    Stack<Integer> stack;
+    Stack<Integer> helpStack;
+    int s1;
+    int s2;
+
+    public MyQueue() {
+        stack=new Stack<>();
+        helpStack=new Stack<>();
+    }
+    
+    public void push(int x) {
+        stack.push(x);
+    }
+    
+    public int pop() {
+        s1=stack.size();
+        for(int i=0;i<s1;i++){
+            helpStack.push(stack.pop());
+        }
+        int ans=helpStack.pop();
+        s2=helpStack.size();
+        for(int i=0;i<s2;i++){
+            stack.push(helpStack.pop());
+        }
+        return ans;
+    }
+    
+    public int peek() {
+        s1=stack.size();
+        for(int i=0;i<s1;i++){
+            helpStack.push(stack.pop());
+        }
+        s2=helpStack.size();
+        int ans= helpStack.peek();
+        for(int i=0;i<s2;i++){
+            stack.push(helpStack.pop());
+        }
+        return ans;
+    }
+    
+    public boolean empty() {
+        if(stack.size()==0) return true;
+        return false;
+    }
+}
