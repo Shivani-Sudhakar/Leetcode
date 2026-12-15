@@ -1,0 +1,43 @@
+class Solution {
+    public int[] asteroidCollision(int[] asteroids) {
+        // Approach: Use a stack to simulate asteroid collisions. Only positive asteroids followed by negative asteroids can collide. Use a while loop to handle multiple collisions. Push the current asteroid only if it survives.
+        // TC: O(n) - Each asteroid is pushed and popped at most once.
+        // SC: O(n) - Stack stores at most n asteroids.
+        Stack<Integer> stack=new Stack<>();
+        for(int i=0;i<asteroids.length;i++){
+            boolean alive=true;
+            while(!stack.isEmpty() && stack.peek()>0 && asteroids[i]<0){
+                if(Math.abs(stack.peek())>Math.abs(asteroids[i])){
+                    alive=false;
+                    break;
+                }
+                else if(Math.abs(stack.peek())==Math.abs(asteroids[i])){
+                    stack.pop();
+                    alive=false;
+                    break;
+                }
+                else{
+                    stack.pop();
+                }
+            }
+            if(alive){
+                stack.push(asteroids[i]);
+            }
+        }
+
+        int[] ans=new int[stack.size()];
+        Stack<Integer> newStack=new Stack<>();
+        int k=0;
+
+        while(!stack.isEmpty()){
+            newStack.push(stack.pop());
+        }
+
+        while(!newStack.isEmpty()){
+            ans[k]= newStack.pop();
+            k++;
+        }
+
+        return ans;
+    }
+}
