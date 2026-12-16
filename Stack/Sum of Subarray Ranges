@@ -1,0 +1,79 @@
+class Solution {
+    public long subArrayRanges(int[] nums) {
+        // Approach: Use monotonic stacks to find previous and next smaller/greater boundaries for every element.
+        // Calculate each element's contribution as a subarray minimum and maximum.
+        // Subtract the sum of minimums from the sum of maximums to get the sum of subarray ranges.
+        // TC: O(n)
+        // SC: O(n)
+        Stack<Integer> stack=new Stack<>();
+        int n=nums.length;
+        long small=0;
+        long large=0;
+        int[] prevSmall=new int[n];
+        int[] nextSmall=new int[n];
+        Arrays.fill(prevSmall,-1);
+        Arrays.fill(nextSmall,n);
+
+        for(int i=0;i<n;i++){
+            while(!stack.isEmpty() && nums[stack.peek()]>=nums[i]){
+                stack.pop();
+            }
+
+            if(!stack.isEmpty()){
+                prevSmall[i]=stack.peek();
+            }
+            stack.push(i);
+        }
+
+        stack.clear();
+
+        for(int i=n-1;i>=0;i--){
+            while(!stack.isEmpty() && nums[stack.peek()]>nums[i]){
+                stack.pop();
+            }
+
+            if(!stack.isEmpty()){
+                nextSmall[i]=stack.peek();
+            }
+            stack.push(i);
+        }
+
+        stack.clear();
+
+        int[] prevLarge=new int[n];
+        int[] nextLarge=new int[n];
+        Arrays.fill(prevLarge,-1);
+        Arrays.fill(nextLarge,n);
+
+        for(int i=0;i<n;i++){
+            while(!stack.isEmpty() && nums[stack.peek()]<=nums[i]){
+                stack.pop();
+            }
+
+            if(!stack.isEmpty()){
+                prevLarge[i]=stack.peek();
+            }
+            stack.push(i);
+        }
+
+        stack.clear();
+
+        for(int i=n-1;i>=0;i--){
+            while(!stack.isEmpty() && nums[stack.peek()]<nums[i]){
+                stack.pop();
+            }
+
+            if(!stack.isEmpty()){
+                nextLarge[i]=stack.peek();
+            }
+            stack.push(i);
+        }
+
+        for(int i=0;i<n;i++){
+            small+=(long)nums[i]*(i-prevSmall[i])*(nextSmall[i]-i);
+            large+=(long)nums[i]*(i-prevLarge[i])*(nextLarge[i]-i);
+        }
+
+        return large-small;
+    }
+}
