@@ -1,0 +1,40 @@
+class Solution {
+    public int sumSubarrayMins(int[] arr) {
+        long sum=0;
+        Stack<Integer> stack=new Stack<>();
+        int n=arr.length;
+
+        int[] prevSmall=new int[n];
+        int[] nextSmall=new int[n];
+        Arrays.fill(prevSmall,-1);
+        Arrays.fill(nextSmall,n);
+
+        for(int i=n-1;i>=0;i--){
+            while(!stack.isEmpty() && arr[stack.peek()]>=arr[i]){
+                stack.pop();
+            }
+            if(!stack.isEmpty()){
+                nextSmall[i]=stack.peek();
+            }
+            stack.push(i);
+        }
+
+        stack.clear();
+
+        for(int i=0;i<n;i++){
+            while(!stack.isEmpty() && arr[stack.peek()]>arr[i]){
+                stack.pop();
+            }
+            if(!stack.isEmpty()){
+                prevSmall[i]=stack.peek();
+            }
+            stack.push(i);
+        }
+
+        for(int i=0;i<n;i++){
+            sum+=(long)arr[i]*(i-prevSmall[i])*(nextSmall[i]-i);
+        }
+
+        return (int)(sum%1000000007);
+    }
+}
