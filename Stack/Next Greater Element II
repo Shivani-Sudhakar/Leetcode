@@ -1,0 +1,23 @@
+class Solution {
+    public int[] nextGreaterElements(int[] nums) {
+        // Approach: Traverse the circular array twice from right to left using a monotonic decreasing stack. Pop all elements smaller than or equal to the current element. If the stack is not empty, its top is the next greater element. Store the answer in the corresponding index.
+        // TC: O(N) - Each element is pushed and popped at most twice.
+        // SC: O(N) - Stack and answer array.
+        int n=nums.length;
+        Stack<Integer> stack=new Stack<>();
+        int[] ans=new int[n];
+        Arrays.fill(ans,-1);
+
+        for(int i=2*(n)-1;i>=0;i--){
+            while(!stack.isEmpty() && nums[i%n]>=stack.peek()){
+                stack.pop();
+            }
+
+            if(!stack.isEmpty() && nums[i%n]<stack.peek()){
+                ans[i%n]=stack.peek();
+            }
+            stack.push(nums[i%n]);
+        }
+        return ans;
+    }
+}
